@@ -5,6 +5,7 @@ import re
 from typing import List
 from urllib.parse import quote
 
+from acapy_agent.admin.decorators.auth import tenant_authentication
 from acapy_agent.admin.request_context import AdminRequestContext
 from acapy_agent.messaging.models.base import BaseModelError
 from acapy_agent.messaging.models.openapi import OpenAPISchema
@@ -85,6 +86,7 @@ class CreateOID4VPReqRequestSchema(OpenAPISchema):
 )
 @request_schema(CreateOID4VPReqRequestSchema)
 @response_schema(CreateOID4VPReqResponseSchema)
+@tenant_authentication
 async def create_oid4vp_request(request: web.Request):
     """Create an OID4VP Request."""
 
@@ -205,6 +207,7 @@ class OID4VPRequestListSchema(OpenAPISchema):
 )
 @querystring_schema(OID4VPRequestQuerySchema())
 @response_schema(OID4VPRequestListSchema())
+@tenant_authentication
 async def list_oid4vp_requests(request: web.Request):
     """Request handler for searching requests."""
 
@@ -277,6 +280,7 @@ class RegisterX509IdentitySchema(OpenAPISchema):
 
 @docs(tags=["oid4vp"], summary="Register X.509 identity for OID4VP requests")
 @request_schema(RegisterX509IdentitySchema())
+@tenant_authentication
 async def register_x509_identity(request: web.Request):
     """Store an X.509 certificate chain for x509_san_dns OID4VP requests."""
     context: AdminRequestContext = request["context"]
@@ -332,6 +336,7 @@ async def register_x509_identity(request: web.Request):
 
 
 @docs(tags=["oid4vp"], summary="Retrieve registered X.509 identity")
+@tenant_authentication
 async def get_x509_identity(request: web.Request):
     """Return the stored X.509 identity record."""
     context: AdminRequestContext = request["context"]
@@ -348,6 +353,7 @@ async def get_x509_identity(request: web.Request):
 
 
 @docs(tags=["oid4vp"], summary="Delete registered X.509 identity")
+@tenant_authentication
 async def delete_x509_identity(request: web.Request):
     """Remove the stored X.509 identity record."""
     context: AdminRequestContext = request["context"]

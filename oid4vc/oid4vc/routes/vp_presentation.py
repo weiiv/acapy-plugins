@@ -1,5 +1,6 @@
 """Presentation routes for OID4VP admin API."""
 
+from acapy_agent.admin.decorators.auth import tenant_authentication
 from acapy_agent.admin.request_context import AdminRequestContext
 from acapy_agent.messaging.models.base import BaseModelError
 from acapy_agent.messaging.models.openapi import OpenAPISchema
@@ -51,6 +52,7 @@ class OID4VPPresListSchema(OpenAPISchema):
 )
 @querystring_schema(OID4VPPresQuerySchema())
 @response_schema(OID4VPPresListSchema())
+@tenant_authentication
 async def list_oid4vp_presentations(request: web.Request):
     """Request handler for searching presentations."""
 
@@ -136,6 +138,7 @@ class GetOID4VPPresResponseSchema(OpenAPISchema):
 )
 @match_info_schema(PresentationIDMatchSchema())
 @response_schema(GetOID4VPPresResponseSchema())
+@tenant_authentication
 async def get_oid4vp_pres_by_id(request: web.Request):
     """Request handler for retrieving a presentation."""
 
@@ -160,6 +163,7 @@ async def get_oid4vp_pres_by_id(request: web.Request):
 )
 @match_info_schema(PresentationIDMatchSchema())
 @response_schema(OID4VPPresentationSchema())
+@tenant_authentication
 async def oid4vp_pres_remove(request: web.Request):
     """Request handler for removing a presentation."""
 

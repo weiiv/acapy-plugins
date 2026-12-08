@@ -2,6 +2,7 @@
 
 import json
 
+from acapy_agent.admin.decorators.auth import tenant_authentication
 from acapy_agent.admin.request_context import AdminRequestContext
 from acapy_agent.askar.profile import AskarProfileSession
 from acapy_agent.messaging.models.openapi import OpenAPISchema
@@ -56,6 +57,7 @@ class CreateDIDJWKResponseSchema(OpenAPISchema):
 )
 @request_schema(CreateDIDJWKRequestSchema())
 @response_schema(CreateDIDJWKResponseSchema())
+@tenant_authentication
 async def create_did_jwk(request: web.Request):
     """Route for creating a did:jwk."""
 

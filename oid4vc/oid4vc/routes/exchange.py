@@ -313,6 +313,7 @@ class ExchangeRecordIDMatchSchema(OpenAPISchema):
 )
 @match_info_schema(ExchangeRecordIDMatchSchema())
 @response_schema(OID4VCIExchangeRecordSchema())
+@tenant_authentication
 async def get_exchange_by_id(request: web.Request):
     """Request handler for retrieving an exchange record."""
 

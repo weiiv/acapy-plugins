@@ -181,6 +181,7 @@ async def jwt_supported_cred_update_helper(
 @match_info_schema(SupportedCredentialMatchSchema())
 @request_schema(JwtSupportedCredCreateRequestSchema())
 @response_schema(SupportedCredentialSchema())
+@tenant_authentication
 async def update_supported_credential_jwt_vc(request: web.Request):
     """Update a JWT Supported Credential record."""
     context: AdminRequestContext = request["context"]

@@ -238,6 +238,7 @@ async def supported_cred_update_helper(
 @match_info_schema(SupportedCredentialMatchSchema())
 @request_schema(SdJwtSupportedCredCreateReq())
 @response_schema(SupportedCredentialSchema())
+@tenant_authentication
 async def update_supported_credential_sd_jwt(request: web.Request):
     """Update an SD-JWT VC Supported Credential record."""
 

@@ -190,6 +190,7 @@ class SupportedCredentialMatchSchema(OpenAPISchema):
 )
 @match_info_schema(SupportedCredentialMatchSchema())
 @response_schema(SupportedCredentialSchema())
+@tenant_authentication
 async def get_supported_credential_by_id(request: web.Request):
     """Request handler for retrieving an credential supported record by ID."""
 
